@@ -24,7 +24,7 @@ const LOCALE = { cs: 'cs_CZ', de: 'de_DE', en: 'en_GB' };
 // Texty šablony (česky z nastavení, cizojazyčně z src/jazyky.json)
 const CS = {
   podnazev: S.podnazev, adresa: S.adresa, provozovatel: S.provozovatel,
-  kde: 'Kde nás najdete', kontakt: 'Kontaktujte nás', ubytovani: 'Ubytování', provoz: 'Provoz', email: 'E-mail',
+  kde: 'Kde nás najdete', kontakt: 'Kontaktujte nás', ubytovani: 'Ubytování', provoz: 'Provoz', email: 'E-mail', faktury: 'Faktury od dodavatelů zasílejte výhradně na email',
   sledujte: 'Sledujte nás', provozovatel_h: 'Provozovatel',
   paticka: [['podminky', 'Obchodní a storno podmínky'], ['rad', 'Ubytovací a provozní řád'], ['gdpr', 'Ochrana osobních údajů'], ['cookies', 'Cookies'], ['faq', 'Časté dotazy'], ['poukazy', 'Dárkové poukazy']],
   cookie: 'Používáme jen nezbytné cookies. Rezervační formulář Previo a mapa mohou ukládat vlastní cookies.',
@@ -204,7 +204,7 @@ ${obsah}
 </main>
 <footer><div class="in">
   <div><h3>${t.kde}</h3><p>${t.adresa}<br>GPS: ${S.gps}</p></div>
-  <div><h3>${t.kontakt}</h3><p>${t.ubytovani}: ${tel(S.telefon_ubytovani)}<br>${t.provoz}: ${tel(S.telefon_provoz)}<br>${t.email}: <a href="mailto:${S.email}">${S.email}</a></p></div>
+  <div><h3>${t.kontakt}</h3><p>${t.ubytovani}: ${tel(S.telefon_ubytovani)}<br>${t.provoz}: ${tel(S.telefon_provoz)}<br>${t.email}: <a href="mailto:${S.email}">${S.email}</a>${S.email_faktury ? `<br>${t.faktury}: <a href="mailto:${S.email_faktury}">${S.email_faktury}</a>` : ''}</p></div>
   <div><h3>${t.sledujte}</h3><p>${[['Facebook', S.facebook], ['Instagram', S.instagram]].filter(([, h]) => h).map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p></div>
   <div><h3>${t.provozovatel_h}</h3><p>${t.provozovatel}</p></div>
 </div><div class="in foot-links">${t.paticka.map(([i, n]) => `<a href="${url(i, L)}">${n}</a>`).join('')}</div><div class="in copy">© ${new Date().getFullYear()} Dajpr s.r.o.</div></footer>
