@@ -54,6 +54,7 @@ collections:
           - { name: telefon_ubytovani, label: "Telefon – ubytování", widget: string }
           - { name: telefon_provoz, label: "Telefon – provoz", widget: string }
           - { name: email, label: "E-mail", widget: string }
+          - { name: email_faktury, label: "E-mail pro faktury od dodavatelů (prázdné = věta v patičce se neukáže)", widget: string, required: false }
           - { name: facebook, label: "Facebook (prázdné = odkaz se na webu neukáže)", widget: string, required: false }
           - { name: instagram, label: "Instagram (prázdné = odkaz se na webu neukáže)", widget: string, required: false }
           - { name: provozovatel, label: "Provozovatel (HTML)", widget: string }
