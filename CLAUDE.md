@@ -8,3 +8,4 @@ Popis struktury je v README.md. Společná pravidla skupiny a paměť jsou v rep
 - Nic nevymýšlej: ceny, časy, vybavení v `src/seo.json` i v popisech musí odpovídat textům na webu.
 - Fotky na pozadí v obsahu piš jako `style="background-image:url('{{foto:kod}}')"`, `build.js` je sám převede na pozdní načítání. Nepiš do HTML ručně `/foto/m/`.
 - Ověření: `node build.js`, pak web z `dist/` v prohlížeči na šířce telefonu i počítače. Push do `main` web sám nahraje na Wedos.
+- Adresu `/h/<kód>` (v `public/.htaccess`, 302 na hodnocení hostů v Hotel systemu) nerušit ani nepřejmenovat, je na vytištěných nálepkách s QR kódy (David 29. 12. 2026).
