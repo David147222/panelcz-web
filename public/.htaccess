@@ -1,5 +1,9 @@
 # Panelcz - nastaveni pro Wedos (Apache)
 RewriteEngine On
+# Kratke adresy z nalepek s QR kody na hodnoceni hostu (David 29. 12. 2026): panelcz.cz/h/<kod>
+# posle hosta docasnym presmerovanim (302) do Hotel systemu, kod (12 znaku) beze zmeny. Pravidlo je prvni,
+# aby z www a z http vedlo rovnou k cili. Nerusit, adresa je na vytistenych nalepkach.
+RewriteRule ^h/([a-hjkmnp-z2-9]{12})/?$ https://hotel-system-67541.web.app/hodnoceni.html?m=$1 [R=302,L]
 # www.panelcz.cz -> panelcz.cz a http -> https
 # Pozor (Wedos): web lezi v podslozce domains/panelcz.cz, takze %{REQUEST_URI} obsahuje
 # i "/domains/panelcz.cz/" a presmerovani vedlo na https://panelcz.cz/domains/panelcz.cz/...

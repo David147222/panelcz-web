@@ -4,7 +4,8 @@
 // - odkazy a soubory v rámci webu (nic nevede na neexistující stránku nebo fotku),
 // - upozornění nahoře: celý pruh vede na Rezervaci v jazyce stránky,
 // - adresa v patičce podle content/nastaveni.json a nikde jiné číslo evidenční,
-// - název jen Panelcz (žádné „Panel“, „PanelCZ“ apod.).
+// - název jen Panelcz (žádné „Panel“, „PanelCZ“ apod.),
+// - přesměrování /h/<kód> z nálepek s QR kódy v .htaccess.
 const fs = require('fs');
 const path = require('path');
 
@@ -67,6 +68,13 @@ for (const L of LANGS) {
     // Název jen Panelcz
     for (const m of t.matchAll(/\bPanel\b|\bPANEL\s*CZ\b|\bPanel\s*CZ\b|\bPanel\s+cz\b/g)) chyba(u, `název „${m[0]}“ místo „${S.nazev}“`);
   }
+}
+
+// Krátké adresy /h/<kód> z nálepek s QR kódy na hodnocení hostů (David 29. 12. 2026)
+{
+  const ht = path.join(DIST, '.htaccess');
+  const pravidlo = 'RewriteRule ^h/([a-hjkmnp-z2-9]{12})/?$ https://hotel-system-67541.web.app/hodnoceni.html?m=$1 [R=302,L]';
+  if (!fs.existsSync(ht) || !fs.readFileSync(ht, 'utf8').split('\n').includes(pravidlo)) chyba('/.htaccess', 'chybí přesměrování /h/<kód> na hodnocení hostů');
 }
 
 for (const f of ['404.html', 'sitemap.xml', 'robots.txt']) if (!fs.existsSync(path.join(DIST, f))) chyba('/' + f, 'soubor chybí');
