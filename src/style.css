@@ -106,6 +106,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:
 .cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:150;background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto}
 .cookie p{margin:0;font-size:.92rem;flex:1;min-width:240px}.cookie .btn{padding:9px 16px;font-size:.9rem}.cookie .btn.gh2{background:none;color:var(--lake);border:1px solid var(--lake)}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.88rem;margin-top:18px}.foot-links a{color:#fff;opacity:.85}
+footer .foot-skupina{margin-top:26px;align-items:baseline}.foot-skupina span{opacity:.7}
 .ok{background:#e4f3ec;border:1px solid #9fd2b8;color:#1d5b3f;padding:14px;border-radius:10px}
 footer{background:var(--lake);color:#fff;padding:44px 0}footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
 footer h3{font-size:1.05rem;margin-bottom:8px}footer p{margin:0;opacity:.92}footer a{color:#fff}
